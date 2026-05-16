@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#0C0C0C;font-family:'Kanit',sans-serif;color:#D7E2EA;overflow-x:hidden;scroll-behavior:smooth}
+.hero-heading{background:linear-gradient(180deg,#646973 0%,#BBCCD7 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.men-heading{background:linear-gradient(180deg,#2a4a6b 0%,#7EB8E8 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.women-heading{background:linear-gradient(180deg,#6b2a4a 0%,#E87EB8 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.fade-in{opacity:0;transform:translateY(30px);transition:opacity 0.7s ease,transform 0.7s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+.contact-btn{background:linear-gradient(123deg,#18011F 7%,#B600A8 37%,#7621B0 72%,#BE4C00 100%);border:2px solid white;outline:2px solid white;outline-offset:-4px;color:white;font-family:'Kanit',sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:0.15em;padding:12px 32px;border-radius:9999px;cursor:pointer;font-size:0.85rem}
+.shop-btn-men{background:transparent;border:2px solid #7EB8E8;color:#7EB8E8;font-family:'Kanit',sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:0.12em;padding:10px 28px;border-radius:9999px;cursor:pointer;font-size:0.8rem;transition:background 0.2s}
+.shop-btn-men:hover{background:rgba(126,184,232,0.12)}
+.shop-btn-women{background:transparent;border:2px solid #E87EB8;color:#E87EB8;font-family:'Kanit',sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:0.12em;padding:10px 28px;border-radius:9999px;cursor:pointer;font-size:0.8rem;transition:background 0.2s}
+.shop-btn-women:hover{background:rgba(232,126,184,0.12)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:24px 40px;position:relative;z-index:20;background:#0C0C0C}
+nav a{color:#D7E2EA;font-weight:500;text-transform:uppercase;letter-spacing:0.1em;font-size:0.95rem;text-decoration:none;transition:opacity 0.2s}
+nav a:hover{opacity:0.6}
+.nav-logo{font-size:1.4rem;font-weight:900;text-transform:uppercase;letter-spacing:0.05em}
+.hero{background:#0C0C0C;padding:60px 40px 80px;text-align:center}
+.hero-title{font-size:clamp(60px,13vw,200px);font-weight:900;text-transform:uppercase;letter-spacing:-0.02em;line-height:0.9;white-space:nowrap}
+.hero-sub{color:#D7E2EA;font-weight:300;text-transform:uppercase;letter-spacing:0.2em;font-size:clamp(0.7rem,1.2vw,1rem);opacity:0.7;margin:20px 0 36px}
+.section-divider{height:1px;background:rgba(215,226,234,0.1);margin:0 40px}
+.gender-hero{display:grid;grid-template-columns:1fr 1fr;min-height:500px;overflow:hidden}
+.gender-panel{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:40px}
+.gender-panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 0.6s ease}
+.gender-panel:hover img{transform:scale(1.04)}
+.men-panel::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(12,12,12,0.85) 0%,rgba(10,20,40,0.4) 60%,transparent 100%)}
+.women-panel::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(12,12,12,0.85) 0%,rgba(40,10,25,0.4) 60%,transparent 100%)}
+.panel-content{position:relative;z-index:2}
+.panel-label{font-size:0.7rem;font-weight:300;text-transform:uppercase;letter-spacing:0.3em;opacity:0.7;margin-bottom:8px}
+.panel-title{font-size:clamp(2.5rem,6vw,90px);font-weight:900;text-transform:uppercase;letter-spacing:-0.02em;line-height:0.9;margin-bottom:20px}
+.collection-section{padding:80px 40px;background:#0C0C0C}
+.section-label{font-size:0.7rem;font-weight:300;text-transform:uppercase;letter-spacing:0.3em;opacity:0.6;margin-bottom:12px}
+.section-title{font-size:clamp(2rem,6vw,80px);font-weight:900;text-transform:uppercase;letter-spacing:-0.02em;line-height:0.9;margin-bottom:48px}
+.products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:40px}
+.product-card{position:relative;overflow:hidden;border-radius:20px;cursor:pointer;background:#141414}
+.product-card:hover .product-img{transform:scale(1.06)}
+.product-img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;transition:transform 0.5s ease;border-radius:20px}
+.product-info{padding:14px 0 4px}
+.product-name{font-size:0.95rem;font-weight:500;text-transform:uppercase;letter-spacing:0.05em;color:#D7E2EA;margin-bottom:4px}
+.product-price{font-size:0.85rem;font-weight:300;opacity:0.6;color:#D7E2EA}
+.product-badge{position:absolute;top:14px;left:14px;padding:4px 12px;border-radius:9999px;font-size:0.65rem;font-weight:500;text-transform:uppercase;letter-spacing:0.12em;z-index:2}
+.badge-new{background:#1a3a5c;color:#7EB8E8;border:1px solid #2a5a8c}
+.badge-hot{background:#3a1a2c;color:#E87EB8;border:1px solid #6a2a4c}
+.badge-sale{background:#2c1a0a;color:#EF9F27;border:1px solid #6a4010}
+.featured-row{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-bottom:40px}
+.featured-card{position:relative;overflow:hidden;border-radius:24px;cursor:pointer}
+.featured-card img{width:100%;height:420px;object-fit:cover;display:block;transition:transform 0.5s ease}
+.featured-card:hover img{transform:scale(1.04)}
+.featured-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(12,12,12,0.8) 0%,transparent 50%);display:flex;align-items:flex-end;padding:28px}
+.marquee-strip{overflow:hidden;padding:20px 0;border-top:1px solid rgba(215,226,234,0.08);border-bottom:1px solid rgba(215,226,234,0.08);margin-bottom:0}
+.marquee-inner{display:flex;gap:48px;white-space:nowrap;animation:marquee 18s linear infinite}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marquee-item{font-size:0.7rem;font-weight:300;text-transform:uppercase;letter-spacing:0.3em;opacity:0.4;color:#D7E2EA}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(215,226,234,0.1);margin:0;border-top:1px solid rgba(215,226,234,0.08)}
+.stat-box{background:#0C0C0C;padding:36px 24px;text-align:center}
+.stat-num{font-size:clamp(1.8rem,4vw,3rem);font-weight:900;margin-bottom:4px}
+.stat-label{font-size:0.65rem;font-weight:300;text-transform:uppercase;letter-spacing:0.2em;opacity:0.5}
+.footer{padding:48px 40px 32px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(215,226,234,0.1)}
+.footer-logo{font-size:1.8rem;font-weight:900;text-transform:uppercase;letter-spacing:0.05em}
+.footer-links{display:flex;gap:32px}
+.footer-links a{color:#D7E2EA;font-weight:300;text-transform:uppercase;letter-spacing:0.1em;font-size:0.8rem;text-decoration:none;opacity:0.5;transition:opacity 0.2s}
+.footer-links a:hover{opacity:1}
+</style>
+</head>
+<body>
+
+<nav class="fade-in">
+  <span class="nav-logo hero-heading">Jack Fashion</span>
+  <div style="display:flex;gap:36px">
+    <a href="#men">Men</a>
+    <a href="#women">Women</a>
+    <a href="#new">New In</a>
+    <a href="#sale">Sale</a>
+  </div>
+  <button class="contact-btn" style="padding:8px 24px;font-size:0.75rem">Shop Now</button>
+</nav>
+
+<section class="hero fade-in">
+  <div style="font-size:0.7rem;font-weight:300;text-transform:uppercase;letter-spacing:0.35em;opacity:0.5;margin-bottom:16px">SS 2025 Collection</div>
+  <h1 class="hero-title hero-heading">Style Defined</h1>
+  <p class="hero-sub">Premium fashion for every story &nbsp;—&nbsp; Men &amp; Women</p>
+  <button class="contact-btn">Explore Collections</button>
+</section>
+
+<div class="gender-hero">
+  <div class="gender-panel men-panel" id="men">
+    <img src="https://images.unsplash.com/photo-1617127365659-c47fa864d8bc?w=900&q=80" alt="Men's Fashion">
+    <div class="panel-content">
+      <div class="panel-label">Collection 2025</div>
+      <h2 class="panel-title men-heading">Men's</h2>
+      <button class="shop-btn-men">Shop Men</button>
+    </div>
+  </div>
+  <div class="gender-panel women-panel" id="women">
+    <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=900&q=80" alt="Women's Fashion">
+    <div class="panel-content">
+      <div class="panel-label">Collection 2025</div>
+      <h2 class="panel-title women-heading">Women's</h2>
+      <button class="shop-btn-women">Shop Women</button>
+    </div>
+  </div>
+</div>
+
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span class="marquee-item">New Arrivals</span><span class="marquee-item">•</span>
+    <span class="marquee-item">Free Shipping Over $150</span><span class="marquee-item">•</span>
+    <span class="marquee-item">Men's SS25</span><span class="marquee-item">•</span>
+    <span class="marquee-item">Women's SS25</span><span class="marquee-item">•</span>
+    <span class="marquee-item">Premium Quality</span><span class="marquee-item">•</span>
+    <span class="marquee-item">Handcrafted Pieces</span><span class="marquee-item">•</span>
+    <span class="marquee-item">New Arrivals</span><span class="marquee-item">•</span>
+    <span class="marquee-item">Free Shipping Over $150</span><span class="marquee-item">•</span>
+    <span class="marquee-item">Men's SS25</span><span class="marquee-item">•</span>
+    <span class="marquee-item">Women's SS25</span><span class="marquee-item">•</span>
+    <span class="marquee-item">Premium Quality</span><span class="marquee-item">•</span>
+    <span class="marquee-item">Handcrafted Pieces</span><span class="marquee-item">•</span>
+  </div>
+</div>
+
+<section class="collection-section fade-in">
+  <div class="section-label">Men's Collection</div>
+  <h2 class="section-title men-heading">For Him</h2>
+  <div class="featured-row">
+    <div class="featured-card">
+      <img src="https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?w=900&q=80" alt="Men Featured">
+      <div class="featured-overlay">
+        <div>
+          <div style="font-size:0.65rem;font-weight:300;text-transform:uppercase;letter-spacing:0.2em;opacity:0.7;margin-bottom:6px">Featured Drop</div>
+          <div style="font-size:1.4rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#D7E2EA;margin-bottom:14px">Monochrome Tailoring</div>
+          <button class="shop-btn-men">View Look</button>
+        </div>
+      </div>
+    </div>
+    <div class="featured-card">
+      <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80" alt="Men 2">
+      <div class="featured-overlay">
+        <div>
+          <div style="font-size:0.65rem;font-weight:300;text-transform:uppercase;letter-spacing:0.2em;opacity:0.7;margin-bottom:6px">Essentials</div>
+          <div style="font-size:1.2rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#D7E2EA;margin-bottom:14px">Classic Forms</div>
+          <button class="shop-btn-men">View Look</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="products-grid">
+    <div class="product-card fade-in">
+      <span class="product-badge badge-new">New</span>
+      <img class="product-img" src="https://images.unsplash.com/photo-1617127365659-c47fa864d8bc?w=600&q=80" alt="Slim Suit">
+      <div class="product-info">
+        <div class="product-name">Slim-Fit Suit</div>
+        <div class="product-price">$289</div>
+      </div>
+    </div>
+    <div class="product-card fade-in">
+      <span class="product-badge badge-hot">Hot</span>
+      <img class="product-img" src="https://images.unsplash.com/photo-1571945153237-4929e783af4a?w=600&q=80" alt="Casual Shirt">
+      <div class="product-info">
+        <div class="product-name">Oxford Shirt</div>
+        <div class="product-price">$85</div>
+      </div>
+    </div>
+    <div class="product-card fade-in">
+      <span class="product-badge badge-sale">−30%</span>
+      <img class="product-img" src="https://images.unsplash.com/photo-1604695573706-53170668f6a6?w=600&q=80" alt="Leather Jacket">
+      <div class="product-info">
+        <div class="product-name">Leather Jacket</div>
+        <div class="product-price"><span style="opacity:0.4;text-decoration:line-through;margin-right:6px">$320</span>$224</div>
+      </div>
+    </div>
+    <div class="product-card fade-in">
+      <img class="product-img" src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=600&q=80" alt="Trousers">
+      <div class="product-info">
+        <div class="product-name">Tapered Trousers</div>
+        <div class="product-price">$120</div>
+      </div>
+    </div>
+    <div class="product-card fade-in">
+      <span class="product-badge badge-new">New</span>
+      <img class="product-img" src="https://images.unsplash.com/photo-1556906781-9a412961a28f?w=600&q=80" alt="Sneakers">
+      <div class="product-info">
+        <div class="product-name">Premium Sneakers</div>
+        <div class="product-price">$175</div>
+      </div>
+    </div>
+    <div class="product-card fade-in">
+      <img class="product-img" src="https://images.unsplash.com/photo-1614251056798-0a63eda2bb25?w=600&q=80" alt="Overcoat">
+      <div class="product-info">
+        <div class="product-name">Wool Overcoat</div>
+        <div class="product-price">$390</div>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center"><button class="shop-btn-men" style="padding:14px 48px">View All Men's</button></div>
+</section>
+
+<div class="section-divider"></div>
+
+<section class="collection-section fade-in">
+  <div class="section-label">Women's Collection</div>
+  <h2 class="section-title women-heading">For Her</h2>
+  <div class="featured-row" style="grid-template-columns:1fr 1.4fr">
+    <div class="featured-card">
+      <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&q=80" alt="Women 1">
+      <div class="featured-overlay">
+        <div>
+          <div style="font-size:0.65rem;font-weight:300;text-transform:uppercase;letter-spacing:0.2em;opacity:0.7;margin-bottom:6px">Essentials</div>
+          <div style="font-size:1.2rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#D7E2EA;margin-bottom:14px">Elevated Basics</div>
+          <button class="shop-btn-women">View Look</button>
+        </div>
+      </div>
+    </div>
+    <div class="featured-card">
+      <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=900&q=80" alt="Women Featured">
+      <div class="featured-overlay">
+        <div>
+          <div style="font-size:0.65rem;font-weight:300;text-transform:uppercase;letter-spacing:0.2em;opacity:0.7;margin-bottom:6px">Featured Drop</div>
+          <div style="font-size:1.4rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#D7E2EA;margin-bottom:14px">Evening Elegance</div>
+          <button class="shop-btn-women">View Look</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="products-grid">
+    <div class="product-card fade-in">
+      <span class="product-badge badge-new">New</span>
+      <img class="product-img" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=80" alt="Dress">
+      <div class="product-info">
+        <div class="product-name">Silk Midi Dress</div>
+        <div class="product-price">$210</div>
+      </div>
+    </div>
+    <div class="product-card fade-in">
+      <span class="product-badge badge-hot">Hot</span>
+      <img class="product-img" src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=600&q=80" alt="Blazer">
+      <div class="product-info">
+        <div class="product-name">Fitted Blazer</div>
+        <div class="product-price">$195</div>
+      </div>
+    </div>
+    <div class="product-card fade-in">
+      <span class="product-badge badge-sale">−25%</span>
+      <img class="product-img" src="https://images.unsplash.com/photo-1581044777550-4cfa60707c03?w=600&q=80" alt="Top">
+      <div class="product-info">
+        <div class="product-name">Linen Blouse</div>
+        <div class="product-price"><span style="opacity:0.4;text-decoration:line-through;margin-right:6px">$95</span>$71</div>
+      </div>
+    </div>
+    <div class="product-card fade-in">
+      <img class="product-img" src="https://images.unsplash.com/photo-1590086782957-93c06ef21604?w=600&q=80" alt="Trousers Women">
+      <div class="product-info">
+        <div class="product-name">Wide-Leg Trousers</div>
+        <div class="product-price">$130</div>
+      </div>
+    </div>
+    <div class="product-card fade-in">
+      <span class="product-badge badge-new">New</span>
+      <img class="product-img" src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=600&q=80" alt="Heels">
+      <div class="product-info">
+        <div class="product-name">Block Heel Mules</div>
+        <div class="product-price">$155</div>
+      </div>
+    </div>
+    <div class="product-card fade-in">
+      <img class="product-img" src="https://images.unsplash.com/photo-1554568218-0f1715e72254?w=600&q=80" alt="Coat">
+      <div class="product-info">
+        <div class="product-name">Camel Coat</div>
+        <div class="product-price">$350</div>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center"><button class="shop-btn-women" style="padding:14px 48px">View All Women's</button></div>
+</section>
+
+<div class="stats-row">
+  <div class="stat-box fade-in">
+    <div class="stat-num men-heading">500+</div>
+    <div class="stat-label">Men's Styles</div>
+  </div>
+  <div class="stat-box fade-in">
+    <div class="stat-num women-heading">700+</div>
+    <div class="stat-label">Women's Styles</div>
+  </div>
+  <div class="stat-box fade-in">
+    <div class="stat-num hero-heading">50K+</div>
+    <div class="stat-label">Happy Customers</div>
+  </div>
+  <div class="stat-box fade-in">
+    <div class="stat-num hero-heading">24h</div>
+    <div class="stat-label">Express Delivery</div>
+  </div>
+</div>
+
+<footer class="footer fade-in">
+  <div class="footer-logo hero-heading">Jack Fashion</div>
+  <div class="footer-links">
+    <a href="#">Men</a>
+    <a href="#">Women</a>
+    <a href="#">New In</a>
+    <a href="#">Sale</a>
+    <a href="#">Contact</a>
+  </div>
+  <button class="contact-btn" style="padding:8px 24px;font-size:0.75rem">Get in Touch</button>
+</footer>
+
+<script>
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+},{threshold:0.05,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
+setTimeout(()=>{document.querySelectorAll('.fade-in').forEach(el=>el.classList.add('visible'))},80);
+</script>
+</body>
+</html>
